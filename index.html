@@ -1,810 +1,416 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ayoub abdaoui | Telecommunications Student</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #e0e0e0;
-            background: #121212;
-            overflow-x: hidden;
-        }
-
-        /* Animated Background */
-        .background-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: url('background.jpg') center/cover no-repeat;
-        }
-
-        .circuit-lines {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            opacity: 0.1;
-            background-image: 
-                linear-gradient(90deg, #9f78ff 1px, transparent 1px),
-                linear-gradient(0deg, #9f78ff 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: gridMove 20s linear infinite;
-        }
-
-        @keyframes gridMove {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-
-        .floating-particles {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
-
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: #9f78ff;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #9f78ff;
-            animation: float 15s infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
-        }
-
-        /* Navigation */
-        nav {
-            background: rgba(18, 18, 18, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 20px rgba(159, 120, 255, 0.2);
-            border-bottom: 1px solid rgba(159, 120, 255, 0.3);
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: #9f78ff;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s;
-            padding: 0.5rem 1rem;
-            border-radius: 5px;
-            position: relative;
-        }
-
-        nav a:hover {
-            background: rgba(159, 120, 255, 0.1);
-            box-shadow: 0 0 10px rgba(159, 120, 255, 0.3);
-        }
-
-        /* Sections */
-        section {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 5rem 2rem;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            position: relative;
-        }
-
-        section:first-of-type {
-            padding-top: 7rem;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #9f78ff 0%, #f078ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: 0 0 30px rgba(159, 120, 255, 0.3);
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            color: #9f78ff;
-            border-bottom: 3px solid #f078ff;
-            padding-bottom: 0.5rem;
-            display: inline-block;
-            text-shadow: 0 0 20px rgba(159, 120, 255, 0.5);
-        }
-
-        h3 {
-            font-size: 1.5rem;
-            color: #f078ff;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Home Section */
-        #home {
-            background: rgba(30, 30, 30, 0.6);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(159, 120, 255, 0.2);
-            border: 1px solid rgba(159, 120, 255, 0.3);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            max-width: 900px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
-
-        .profile-section {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 3rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .profile-image {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            border: 4px solid #9f78ff;
-            box-shadow: 0 0 30px rgba(159, 120, 255, 0.5);
-            background: linear-gradient(135deg, #222, #111);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .profile-image::before {
-            content: '';
-            position: absolute;
-            width: 150%;
-            height: 150%;
-            background: conic-gradient(from 0deg, transparent, #9f78ff, transparent);
-            animation: rotate 3s linear infinite;
-            z-index: 1;
-        }
-
-        .profile-image img {
-            position: absolute;
-            width: 90%;
-            height: 90%;
-            object-fit: cover;
-            border-radius: 50%;
-            z-index: 2;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-
-        .profile-placeholder {
-            position: absolute;
-            z-index: 2;
-            background: #222;
-            width: 90%;
-            height: 90%;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-
-        @keyframes rotate {
-            100% { transform: rotate(360deg); }
-        }
-
-        .hero-content p {
-            font-size: 1.2rem;
-            color: #b0b0b0;
-            margin: 1.5rem 0;
-            line-height: 1.8;
-        }
-
-        .highlight {
-            background: linear-gradient(135deg, #9f78ff 0%, #f078ff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 600;
-        }
-
-        .tech-icons {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .tech-icon {
-            font-size: 3rem;
-            animation: float-icon 3s ease-in-out infinite;
-        }
-
-        .tech-icon:nth-child(2) { animation-delay: 0.5s; }
-        .tech-icon:nth-child(3) { animation-delay: 1s; }
-        .tech-icon:nth-child(4) { animation-delay: 1.5s; }
-
-        @keyframes float-icon {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        /* Cards */
-        .card {
-            background: rgba(30, 30, 30, 0.6);
-            backdrop-filter: blur(10px);
-            padding: 2rem;
-            margin: 1.5rem 0;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(159, 120, 255, 0.2);
-            border: 1px solid rgba(159, 120, 255, 0.3);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(159, 120, 255, 0.1), transparent);
-            transition: 0.5s;
-        }
-
-        .card:hover::before {
-            left: 100%;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 40px rgba(159, 120, 255, 0.4);
-            border-color: #9f78ff;
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .card-title {
-            flex: 1;
-        }
-
-        .card-date {
-            color: #f078ff;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .card ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .card li {
-            padding: 0.5rem 0;
-            padding-left: 1.5rem;
-            position: relative;
-            color: #b0b0b0;
-        }
-
-        .card li:before {
-            content: "▹";
-            position: absolute;
-            left: 0;
-            color: #9f78ff;
-            font-weight: bold;
-        }
-
-        /* IoT/Robotics Images */
-        .section-image {
-            width: 100%;
-            max-width: 500px;
-            height: 250px;
-            margin: 2rem auto;
-            border-radius: 15px;
-            background: linear-gradient(135deg, #1a1f3a, #2a3f5f);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 5rem;
-            border: 2px solid #9f78ff;
-            box-shadow: 0 0 30px rgba(159, 120, 255, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .section-image::before {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, transparent 30%, rgba(159, 120, 255, 0.1) 50%, transparent 70%);
-            animation: shimmer 3s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .skill-category {
-            background: rgba(30, 30, 30, 0.6);
-            backdrop-filter: blur(10px);
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(159, 120, 255, 0.2);
-            border: 1px solid rgba(159, 120, 255, 0.3);
-            transition: all 0.3s;
-        }
-
-        .skill-category:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 40px rgba(159, 120, 255, 0.4);
-        }
-
-        .skill-category h3 {
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .skill-category ul {
-            list-style: none;
-        }
-
-        .skill-category li {
-            padding: 0.5rem 0;
-            color: #b0b0b0;
-        }
-
-        /* Certifications */
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .cert-item {
-            background: rgba(30, 30, 30, 0.6);
-            backdrop-filter: blur(10px);
-            padding: 1.5rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(159, 120, 255, 0.2);
-            border-left: 4px solid #9f78ff;
-        }
-
-        .cert-item h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .cert-item p {
-            color: #b0b0b0;
-            font-size: 0.9rem;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-top: 0.5rem;
-        }
-
-        .completed {
-            background: rgba(159, 120, 255, 0.2);
-            color: #9f78ff;
-            border: 1px solid #9f78ff;
-        }
-
-        .in-progress {
-            background: rgba(240, 120, 255, 0.2);
-            color: #f078ff;
-            border: 1px solid #f078ff;
-        }
-
-        /* Contact */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .contact-item {
-            background: rgba(30, 30, 30, 0.6);
-            backdrop-filter: blur(10px);
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(159, 120, 255, 0.2);
-            border: 1px solid rgba(159, 120, 255, 0.3);
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .contact-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 40px rgba(159, 120, 255, 0.4);
-        }
-
-        .contact-icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .contact-item a {
-            color: #9f78ff;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        /* Activities */
-        .activity-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .activity-item {
-            background: rgba(30, 30, 30, 0.6);
-            backdrop-filter: blur(10px);
-            padding: 1.5rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(159, 120, 255, 0.2);
-            border: 1px solid rgba(159, 120, 255, 0.3);
-        }
-
-        /* Footer */
-        footer {
-            background: rgba(18, 18, 18, 0.95);
-            color: #9f78ff;
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid rgba(159, 120, 255, 0.3);
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-            
-            h2 {
-                font-size: 1.8rem;
-            }
-
-            section {
-                padding: 4rem 1rem;
-                min-height: auto;
-            }
-
-            nav ul {
-                gap: 1rem;
-            }
-
-            .profile-section {
-                flex-direction: column;
-            }
-
-            .profile-image {
-                width: 150px;
-                height: 150px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayoub Abdaoui | Software Developer &amp; IT Graduate</title>
+  <meta name="description" content="Ayoub Abdaoui — Telecommunications graduate with experience in full-stack web development, computer networks, cloud computing, IoT, databases, cybersecurity and AI fundamentals.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="canonical" href="https://aayoub4070-creator.github.io/portfolioayoub/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ayoub Abdaoui | Software Developer &amp; IT Graduate">
+  <meta property="og:description" content="Full-stack development, computer networks, cloud computing, IoT, databases, cybersecurity and AI fundamentals.">
+  <meta property="og:url" content="https://aayoub4070-creator.github.io/portfolioayoub/">
+  <meta property="og:image" content="https://aayoub4070-creator.github.io/portfolioayoub/assets/img/profile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ayoub Abdaoui",
+      "jobTitle": "Software Developer | Computer Networks | Cloud Computing | IoT & AI Fundamentals",
+      "url": "https://aayoub4070-creator.github.io/portfolioayoub/",
+      "email": "mailto:aayoub4070@gmail.com",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Higher Institute of Information and Communication Technologies (ISITCom), University of Sousse"
+      },
+      "knowsAbout": [
+        "Software Development",
+        "Computer Networks",
+        "Cloud Computing",
+        "Internet of Things",
+        "Databases",
+        "Cybersecurity",
+        "Information Security",
+        "Cryptography Fundamentals",
+        "Telecommunications",
+        "Wireless Technologies",
+        "Artificial Intelligence Fundamentals"
+      ],
+      "sameAs": [
+        "https://tn.linkedin.com/in/ayoub-abdaoui-333381386",
+        "https://github.com/aayoub4070-creator"
+      ]
+    }
+  </script>
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-    <!-- Animated Background -->
-    <div class="background-animation">
-        <div class="circuit-lines"></div>
-        <div class="floating-particles" id="particles"></div>
-    </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-bg" aria-hidden="true"></div>
 
-    <!-- Navigation -->
-    <nav>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">Ayoub<span>.</span>Abdaoui</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
         <ul>
-            <li><a href="#home">🏠 Home</a></li>
-            <li><a href="#education">🎓 Education</a></li>
-            <li><a href="#experience">💼 Experience</a></li>
-            <li><a href="#skills">🧠 Skills</a></li>
-            <li><a href="#certifications">🏆 Certifications</a></li>
-            <li><a href="#activities">🎯 Activities</a></li>
-            <li><a href="#contact">💬 Contact</a></li>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="project.html">Project</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#activities">Activities</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-    </nav>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Home / About Me -->
-    <section id="home">
-        <div class="hero-content">
-            <div class="profile-section">
-                <div class="profile-image">
-                    <div class="profile-placeholder"><img src="photo.png" alt="Ayoub abdaoui" id="profilePhoto">
-</div>
-                </div>
-                <div>
-                    <h1>Ayoub abdaoui</h1>
-                    <p style="font-size: 1.3rem; color: #00d4ff; font-weight: 600;">Telecommunications Engineering Student</p>
-                </div>
-            </div>
-            <p>
-                Hi, I'm <span class="highlight">Ayoub abdaoui </span>, a Telecommunications Engineering student at 
-                <span class="highlight">ISITCOM</span> (Tunisia), currently pursuing my Bachelor's degree in Telecommunications 
-                (expected 2026).
-            </p>
-            <p>
-                I'm passionate about <span class="highlight">cybersecurity, network engineering, IoT solutions, and AI-driven telecom systems</span>. 
-                I enjoy solving real-world technical problems and working on meaningful, innovative projects that improve 
-                communication systems, robotics automation, and network security.
-            </p>
-           
-            <div class="tech-icons">
-                <span class="tech-icon">🤖</span>
-                <span class="tech-icon">📡</span>
-                <span class="tech-icon">🔒</span>
-                <span class="tech-icon">☁️</span>
-            </div>
+  <main id="main-content">
+    <section class="container hero" id="home" aria-labelledby="home-title">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Telecommunications graduate · Software development &amp; modern computing</span>
+          <h1 id="home-title">Ayoub Abdaoui</h1>
+          <p class="hero-subtitle">Software Developer | Computer Networks | Cloud Computing | IoT &amp; AI Fundamentals</p>
+          <p class="status">Bachelor's Degree – Graduated in <time datetime="2026">2026</time></p>
+          <p>I hold a Bachelor's Degree in Telecommunications – Networks and Telecommunications from the Higher Institute of Information and Communication Technologies (ISITCom), University of Sousse, completed in 2026.</p>
+          <p>My academic and practical background spans software development, computer networks, databases, information systems, cloud computing, IoT, and cybersecurity, supported by a strong foundation in computer science fundamentals.</p>
+          <p>During my final-year internship at LEONI OPEX, I worked as a full-stack web developer on an intelligent digital platform for industrial audit management and maintenance monitoring, using React, Node.js, Express.js and MySQL/MariaDB.</p>
+          <p>I am interested in software engineering, intelligent systems and technology development, and I enjoy building reliable digital solutions that connect frontend interfaces, backend services and data systems.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#project">View My Projects</a>
+            <a class="btn btn-secondary" id="cv-download" href="mailto:aayoub4070@gmail.com?subject=CV%20request" data-pdf="assets/cv/Ayoub-Abdaoui-CV.pdf">CV on request</a>
+            <a class="btn btn-secondary" href="#contact">Contact Me</a>
+          </div>
+          <p class="focus-note">Interests: software engineering · intelligent systems · technology development</p>
         </div>
+        <aside class="portrait-card" aria-label="Profile summary">
+          <img src="assets/img/profile.jpg" alt="Portrait of Ayoub Abdaoui" width="400" height="514">
+          <h3>Ayoub Abdaoui</h3>
+          <p>Kairouan, Tunisia</p>
+          <p>Software development · Networks · Cloud · IoT &amp; AI</p>
+        </aside>
+      </div>
     </section>
 
-    <!-- Education -->
-    <section id="education">
-        <h2>🎓 Education</h2>
-        <div class="section-image">🏫</div>
-        <div class="card">
-            <div class="card-header">
-                <div class="card-title">
-                    <h3>Bachelor's Degree in Telecommunications</h3>
-                    <p style="color: #b0b0b0; font-size: 1.1rem; margin-top: 0.5rem;">
-                        ISITCOM (Institut Supérieur des Technologies de l'Information et de la Communication)<br>
-                        Hammam Sousse, Tunisia
-                    </p>
-                </div>
-                <div class="card-date">2023 – 2026</div>
-            </div>
-            <p style="margin-top: 1rem;"><strong style="color: #00ff88;">Key Courses:</strong></p>
-            <ul>
-                <li>Wireless Networks & 5G Technologies</li>
-                <li>SOC & Co-Design</li>
-                <li>Network Security & Cryptography</li>
-                <li>Industrial IoT (IIoT) & Smart Systems</li>
-                <li>Optical Communications</li>
-                <li>Digital Communication Systems</li>
-                <li>Robotics & Automation Fundamentals</li>
+    <section class="container reveal" id="education" aria-labelledby="education-title">
+      <div class="section-head">
+        <span class="eyebrow">Academic background</span>
+        <h2 id="education-title">Education</h2>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <h3>Bachelor's Degree in Telecommunications – Networks and Telecommunications</h3>
+          <span class="date">2023 – <time datetime="2026">2026</time></span>
+        </div>
+        <p class="place">Higher Institute of Information and Communication Technologies (ISITCom), University of Sousse — Hammam Sousse, Tunisia</p>
+        <div class="grid grid-2 edu-groups">
+          <div class="edu-group">
+            <h4>Computer Science and Programming</h4>
+            <ul class="plain-list">
+              <li>Programming Fundamentals</li>
+              <li>Algorithms and Problem Solving</li>
+              <li>Object-Oriented Programming</li>
+              <li>Python Programming</li>
+              <li>JavaScript Programming</li>
+              <li>Web Development</li>
+              <li>Database Systems</li>
+              <li>Software Development Fundamentals</li>
             </ul>
-        </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience">
-        <h2>💼 Experience</h2>
-        <div class="section-image">📡</div>
-        
-        <div class="card">
-            <div class="card-header">
-                <div class="card-title">
-                    <h3>Internship – Tunisie Telecom</h3>
-                    <p style="color: #b0b0b0;">Sousse, Tunisia</p>
-                </div>
-                <div class="card-date">July – August 2024</div>
-            </div>
-            <ul>
-                <li>Configured and monitored telecommunication infrastructures</li>
-                <li>Supported network troubleshooting and maintenance tasks</li>
-                <li>Collaborated with technical teams for system deployment and maintenance</li>
-                <li>Gained practical experience with fiber optics and transmission systems</li>
+          </div>
+          <div class="edu-group">
+            <h4>Networks and Telecommunications</h4>
+            <ul class="plain-list">
+              <li>Computer Networks</li>
+              <li>TCP/IP Protocols</li>
+              <li>Routing and Switching</li>
+              <li>Network Architecture</li>
+              <li>Antennas and Propagation</li>
+              <li>Wireless Communication Systems</li>
+              <li>Signal Transmission and Reception</li>
+              <li>Wireless Networks</li>
+              <li>Digital Communications</li>
+              <li>Telecommunications Systems</li>
+              <li>Network Administration</li>
+              <li>Network Security</li>
+              <li>Cryptography</li>
             </ul>
+          </div>
+          <div class="edu-group">
+            <h4>Systems and Hardware</h4>
+            <ul class="plain-list">
+              <li>Operating Systems</li>
+              <li>Computer Architecture</li>
+              <li>Embedded Systems Fundamentals</li>
+              <li>Hardware and Digital Systems</li>
+              <li>VHDL and Hardware Description Languages</li>
+            </ul>
+          </div>
+          <div class="edu-group">
+            <h4>Modern Technologies</h4>
+            <ul class="plain-list">
+              <li>Cloud Computing Fundamentals</li>
+              <li>Internet of Things (IoT)</li>
+              <li>Web and Mobile Development</li>
+              <li>Cybersecurity Fundamentals</li>
+              <li>Information Systems</li>
+              <li>Data Management</li>
+            </ul>
+          </div>
         </div>
-
-        <div class="card">
-            <div class="card-header">
-                <div class="card-title">
-                    <h3>Nuit d'info EPI</h3>
-                    <p style="color: #b0b0b0;">Online</p>
-                </div>
-                <div class="card-date">July 2025</div>
-            </div>
-            <p style="color: #b0b0b0; margin-top: 1rem;">
-         Participation à un hackathon international axé sur le développement web, l’intelligence artificielle et la cybersécurité de nuit d'info 2024 | 2025
-
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <div class="card-title">
-                    <h3>Cybersecurity Training – GoMyCode</h3>
-                    <p style="color: #b0b0b0;">Tunisia</p>
-                </div>
-                <div class="card-date">August 2024 – Present</div>
-            </div>
-            <p style="color: #b0b0b0; margin-top: 1rem;">
-                Ongoing intensive training program covering network security, ethical hacking, IoT security, and cyber defense fundamentals.
-            </p>
-        </div>
+      </div>
     </section>
 
-    <!-- Skills -->
-    <section id="skills">
-        <h2>🧠 Skills & Technologies</h2>
-        <div class="section-image">⚙️</div>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3>🌐 Networking & Security</h3>
-                <ul>
-                    <li>CCNA Level 1 (Completed)</li>
-                    <li>VLANs, Subnetting, DHCP</li>
-                    <li>Routing Protocols (RIP, OSPF)</li>
-                    <li>TCP/IP Protocol Suite</li>
-                    <li>Network Monitoring (Wireshark)</li>
-                    <li>Cisco Packet Tracer</li>
-                    <li>Vulnerability Detection</li>
-                    <li>IDS/IPS Concepts</li>
-                    <li>Wazuh SIEM Platform</li>
-                </ul>
+    <section class="container reveal" id="project" aria-labelledby="project-title">
+      <div class="section-head">
+        <span class="eyebrow">Featured project · Final year project</span>
+        <h2 id="project-title">Intelligent Digital Platform for Industrial Audit Management and Maintenance Monitoring</h2>
+        <p>A full-stack web platform developed at LEONI OPEX to digitalize and centralize industrial audit and maintenance workflows.</p>
+      </div>
+      <div class="card project-feature">
+        <div class="project-grid">
+          <div>
+            <p class="place">LEONI OPEX · Sousse, Tunisia — Final-Year Project Intern / Full-Stack Web Developer</p>
+            <p class="date"><time datetime="2026-02-01">01 February 2026</time> – <time datetime="2026-05-31">31 May 2026</time></p>
+            <p>Designed and developed a modern web-based platform to digitalize and centralize industrial audit and maintenance workflows. The application was built as a full-stack system with a React 18 frontend, a Node.js and Express.js REST API, and a structured MySQL/MariaDB database managed through XAMPP. It supports audit tracking, maintenance monitoring, centralized information management and digital workflow organization through role-based access for Auditor, Manager and Administrator users.</p>
+            <h3>Main features</h3>
+            <ul class="plain-list">
+              <li>Development of a modern web-based interface with React 18 and Vite</li>
+              <li>Full-stack application architecture connecting frontend, backend and database</li>
+              <li>REST API development and integration</li>
+              <li>Structured database design and data management with MySQL and MariaDB</li>
+              <li>Authentication and role-based access control</li>
+              <li>Three user roles: Auditor, Manager and Administrator</li>
+              <li>Industrial audit tracking and management</li>
+              <li>Maintenance monitoring, organization and centralized information management</li>
+              <li>Digital workflow organization</li>
+            </ul>
+            <div class="ai-contribution">
+              <h3>AI-related contribution</h3>
+              <p>Worked on an AI model related to the platform as an additional technical component of the project. This is presented as AI-related development; specific model, dataset and performance details are kept with the project documentation and are not claimed here.</p>
             </div>
-
-            <div class="skill-category">
-                <h3>🔒 Cybersecurity</h3>
-                <ul>
-                    <li>Threat Detection & Analysis</li>
-                    <li>Attack Simulation</li>
-                    <li>Incident Response Concepts</li>
-                    <li>Security+ Training</li>
-                    <li>AI-Based Attack Detection</li>
-                    <li>IoT Security Protocols</li>
-                    <li>Vulnerability Assessment</li>
-                </ul>
+            <p class="score"><strong>17.5/20</strong><span>project evaluation</span></p>
+            <div class="actions">
+              <a class="btn btn-primary" href="project.html">Project details</a>
+              <a class="btn btn-secondary" href="https://github.com/PsychoYass/Leoni-Process-Management" target="_blank" rel="noopener noreferrer">View repository</a>
             </div>
-
-            <div class="skill-category">
-                <h3>🤖 IoT & Robotics</h3>
-                <ul>
-                    <li>Industrial IoT (IIoT) Systems</li>
-                    <li>Smart Device Integration</li>
-                    <li>Sensor Networks</li>
-                    <li>IoT Communication Protocols</li>
-                    <li>Robotics Fundamentals</li>
-                    <li>Automation Systems</li>
-                    <li>Edge Computing</li>
-                    <li>Smart City Technologies</li>
-                </ul>
+            <p class="focus-note">The repository may be private or unavailable publicly. No public live demo is available; a demonstration and screenshots can be provided on request.</p>
+          </div>
+          <div>
+            <h3>Application structure</h3>
+            <div class="architecture">
+              <div class="arch-node"><strong>React 18 + Vite</strong><span>Web interface for audit and maintenance workflows</span></div>
+              <div class="arch-arrow" aria-hidden="true">↓</div>
+              <div class="arch-node"><strong>Node.js + Express.js</strong><span>REST API, authentication and role-based access</span></div>
+              <div class="arch-arrow" aria-hidden="true">↓</div>
+              <div class="arch-node"><strong>MySQL / MariaDB</strong><span>Structured data management via XAMPP</span></div>
+              <div class="arch-arrow" aria-hidden="true">↓</div>
+              <div class="arch-node"><strong>AI-related component</strong><span>Additional model work related to the platform</span></div>
             </div>
-
-            <div class="skill-category">
-                <h3>💻 Programming & Tools</h3>
-                <ul>
-                    <li>Python (Network Automation)</li>
-                    <li>Cisco Packet Tracer</li>
-                    <li>Wireshark</li>
-                    <li>Git / GitHub</li>
-                    <li>VirtualBox (Virtualization)</li>
-                    <li>AI/ML Fundamentals</li>
-                    <li>Developement Mobile/web</li>
-                    <li>Linux Systems</li>
-                </ul>
-            </div>
-
-            <div class="skill-category">
-                <h3>🤝 Soft Skills</h3>
-                <ul>
-                    <li>Teamwork & Collaboration</li>
-                    <li>Problem Solving</li>
-                    <li>Critical Thinking</li>
-                    <li>Adaptability</li>
-                    <li>Continuous Learning</li>
-                    <li>Communication</li>
-                    <li>Analytical Thinking</li>
-                    <li>Project Management</li>
-                </ul>
-            </div>
+            <ul class="tag-list">
+              <li>React 18</li><li>Vite</li><li>JavaScript</li><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>MySQL</li><li>MariaDB / XAMPP</li>
+            </ul>
+          </div>
         </div>
-
-        <div class="card" style="margin-top: 3rem;">
-            <h3>🌍 Languages</h3>
-            <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem;">
-                <div>
-                    <strong>Arabic:</strong> <span style="color: #00ff88;">Native</span>
-                </div>
-                <div>
-                    <strong>French:</strong> <span style="color: #00ff88;">Fluent</span>
-                </div>
-                <div>
-                    <strong>English:</strong> <span style="color: #00ff88;">Fluent</span>
-                </div>
-                <div>
-                    <strong> German :</strong> <span style="color: #00ff88;">Beginner (B1)</span>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- Certifications -->
-    <section id="certifications">
-        <h2>🏆 Certifications</h2>
-        <div class="section-image">📜</div>
-        <div class="cert-grid">
-            <div class="cert-item">
-                <h3>Oracle Certified Foundations Associate (AI Foundations) </h3>
-                <p>Oracle University</p>
-                <span class="status-badge completed">✓ Completed</span>
-            </div>
-
-            <div class="cert-item">
-                <h3>python-essentials-2</h3>
-                <p>Cisco Academy</p>
-                <span class="status-badge in-progress">✓ Completed</span>
-            </div>
-
-            <div class="cert-item">
-                <h3>Java-essentials-2</h3>
-                <p>Cisco Academy</p>
-                <span class="status-badge in-progress">✓ Completed</span>
-            </div>
-
-            <div class="cert-item">
-                <h3>Html,Css-essentials-2</h3>
-                <p>Cisco Academy</p>
-                <span class="status-badge in-progress">✓ Completed</span>
-            </div>
-        </div>
+    <section class="container reveal" id="experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <span class="eyebrow">Practical experience</span>
+        <h2 id="experience-title">Experience</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-top">
+            <h3>LEONI OPEX — Final-Year Project Intern / Full-Stack Web Developer</h3>
+            <span class="date">February – May <time datetime="2026">2026</time></span>
+          </div>
+          <p class="place">Sousse, Tunisia</p>
+          <p>Worked on the full-stack development of an intelligent platform for industrial audit management and maintenance monitoring. Contributed to the React frontend, Node.js/Express REST API, MySQL/MariaDB database management, authentication and role-based access for Auditor, Manager and Administrator users. The project also included an AI-related component developed as part of the internship work.</p>
+          <ul class="tag-list"><li>React</li><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>MySQL / MariaDB</li><li>AI-related development</li></ul>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>Tunisie Telecom — Telecommunications Intern</h3>
+            <span class="date">July – August <time datetime="2024">2024</time></span>
+          </div>
+          <ul class="plain-list">
+            <li>Exposure to telecommunications infrastructure and network operations.</li>
+            <li>Supported network configuration, monitoring and troubleshooting.</li>
+            <li>Observed technical maintenance activities and transmission systems.</li>
+            <li>Developed practical awareness of fiber-optic technologies in a telecom environment.</li>
+          </ul>
+        </article>
+      </div>
     </section>
 
-    <!-- Extra-Curricular Activities -->
-   
+    <section class="container reveal" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <span class="eyebrow">Technical toolkit</span>
+        <h2 id="skills-title">Technical skills</h2>
+        <p>Organized by technical area. Foundational topics are labelled Fundamentals or Academic Knowledge; project-related work reflects practical experience.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card"><h3>Programming and Development</h3><ul class="tag-list"><li>JavaScript</li><li>Python</li><li>PHP</li><li>HTML5</li><li>CSS3</li><li>React</li><li>Vite</li><li>Node.js</li><li>Express.js</li><li>REST APIs</li></ul></article>
+        <article class="card"><h3>Web and Mobile Development</h3><ul class="tag-list"><li>Frontend Development</li><li>Responsive Web Design</li><li>Full-Stack Web Development · Practical Experience</li><li>Mobile Development Fundamentals</li><li>Web Application Architecture</li></ul></article>
+        <article class="card"><h3>Databases and Data Management</h3><ul class="tag-list"><li>MySQL</li><li>MariaDB</li><li>PostgreSQL</li><li>MongoDB</li><li>Relational Database Concepts</li><li>SQL</li><li>Database Design</li><li>Data Modeling</li><li>CRUD Operations</li><li>Database Integration</li></ul></article>
+        <article class="card"><h3>Computer Networks</h3><ul class="tag-list"><li>TCP/IP</li><li>Routing</li><li>Switching</li><li>VLAN</li><li>Network Architecture</li><li>Wireless Networks</li><li>Network Administration</li><li>Network Troubleshooting</li><li>Cisco Networking Fundamentals</li><li>Fiber-Optic and Transmission Fundamentals</li></ul></article>
+        <article class="card"><h3>Cloud Computing</h3><ul class="tag-list"><li>Cloud Computing Fundamentals</li><li>Oracle Cloud Infrastructure (OCI)</li><li>Cloud Services Fundamentals</li><li>Cloud Security Fundamentals</li><li>AI and Machine Learning Services in OCI</li></ul></article>
+        <article class="card"><h3>Artificial Intelligence and Machine Learning</h3><ul class="tag-list"><li>AI Fundamentals</li><li>Machine Learning Fundamentals</li><li>Supervised Learning</li><li>Regression and Classification</li><li>Deep Learning Fundamentals</li><li>Convolutional Neural Networks (CNN)</li><li>Recurrent Neural Networks (RNN)</li><li>LSTM Fundamentals</li><li>Prompt Engineering</li><li>Responsible AI</li><li>AI Services and APIs</li></ul></article>
+        <article class="card"><h3>Cybersecurity and Information Security</h3><ul class="tag-list"><li>Cryptography Fundamentals</li><li>Information Security Fundamentals</li><li>Network Security</li><li>Secure Communication Fundamentals</li><li>Network Defense</li><li>Firewall Fundamentals</li><li>Identity and Access Management</li><li>Linux and Windows Security</li><li>PKI Fundamentals</li><li>Cloud Security Fundamentals</li><li>IoT Security Fundamentals</li></ul><p class="focus-note">Academic knowledge and foundational skills.</p></article>
+        <article class="card"><h3>Telecommunications and Wireless Technologies</h3><ul class="tag-list"><li>Antennas and Propagation Fundamentals</li><li>Wireless Communication Systems</li><li>Signal Transmission and Reception</li><li>Digital Communications Fundamentals</li><li>Wireless Networks</li><li>Telecommunications Infrastructure</li><li>Computer Networks</li><li>Network Architecture</li></ul><p class="focus-note">Academic knowledge and foundational skills.</p></article>
+        <article class="card"><h3>Systems and Embedded Technologies</h3><ul class="tag-list"><li>Operating Systems</li><li>Computer Architecture</li><li>Embedded Systems Fundamentals</li><li>Internet of Things (IoT)</li><li>VHDL</li><li>Digital Systems Fundamentals</li></ul></article>
+        <article class="card"><h3>Tools</h3><ul class="tag-list"><li>Git</li><li>GitHub</li><li>Cisco Packet Tracer</li><li>Wireshark</li><li>XAMPP</li><li>Visual Studio Code</li></ul></article>
+      </div>
+    </section>
 
+    <section class="container reveal" id="certifications" aria-labelledby="certifications-title">
+      <div class="section-head">
+        <span class="eyebrow">Credentials</span>
+        <h2 id="certifications-title">Certifications &amp; training</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card cert-card">
+          <h3>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</h3>
+          <p class="cert-meta">Oracle University</p>
+          <p>Issued <time datetime="2025-07-22">22 July 2025</time><br>Valid until <time datetime="2027-07-22">22 July 2027</time></p>
+          <p>Exam score: 75% (passing score: 65%). Evidence of foundational knowledge of AI, machine learning and Oracle Cloud AI services.</p>
+          <details class="cert-details"><summary>Verified learning areas</summary><ul class="plain-list"><li>Deep Learning Fundamentals</li><li>OCI Machine Learning Services Overview</li><li>Supervised Learning Fundamentals</li><li>Regression and Classification</li><li>Convolutional Neural Networks (CNN)</li><li>Prompt Engineering and Instruction Tuning</li><li>Responsible AI</li><li>Sequence Models: RNN and LSTM</li><li>OCI AI Services and APIs</li><li>Language AI</li><li>Vision AI</li><li>Document Understanding</li><li>Speech AI</li></ul></details>
+        </article>
+        <article class="card cert-card">
+          <h3>Python Essentials 2</h3>
+          <p class="cert-meta">Cisco Networking Academy in collaboration with OpenEDG Python Institute</p>
+          <p>Issued <time datetime="2025-07-23">23 July 2025</time></p>
+          <details class="cert-details"><summary>Learning outcomes</summary><ul class="plain-list"><li>Developing and debugging Python 3 programs</li><li>Designing and working with multi-module applications</li><li>Object-Oriented Programming fundamentals</li><li>Modeling real-world problems using programming</li><li>Python applications in everyday computing and IoT</li><li>Software development process fundamentals</li><li>Preparation pathway toward PCAP – Certified Associate in Python Programming</li></ul></details>
+        </article>
+        <article class="card cert-card">
+          <h3>JavaScript Essentials 1</h3>
+          <p class="cert-meta">Cisco Networking Academy in collaboration with OpenEDG JavaScript Institute</p>
+          <p>Issued <time datetime="2025-07-23">23 July 2025</time></p>
+          <details class="cert-details"><summary>Learning outcomes</summary><ul class="plain-list"><li>JavaScript syntax and core language concepts</li><li>Variables, operators, functions and control flow</li><li>Primitive and complex data types</li><li>Algorithmic thinking and problem solving</li><li>Basic program development and improvement</li><li>Exception handling fundamentals</li><li>Program execution and development tools</li></ul></details>
+        </article>
+        <article class="card cert-card">
+          <h3>Network Defense</h3>
+          <p class="cert-meta">Cisco Networking Academy</p>
+          <p>Issued <time datetime="2026-11-25">25 November 2026</time></p>
+          <details class="cert-details"><summary>Learning areas</summary><ul class="plain-list"><li>Network security posture assessment</li><li>Network device security configuration</li><li>Linux and Windows endpoint protection</li><li>Identity lifecycle management</li><li>Firewall configuration</li><li>Cloud security fundamentals</li><li>Data protection and PKI</li><li>Virtual computing environments</li></ul></details>
+        </article>
+        <article class="card cert-card training">
+          <h3>Cybersecurity Training — GoMyCode</h3>
+          <p class="cert-meta">Training program · Tunisia · August 2024 – Present</p>
+          <p>Training covering network security, ethical hacking, IoT security and cyber defense fundamentals.</p>
+          <p class="cert-note">Listed as training, not as a professional certification.</p>
+        </article>
+      </div>
+      <p class="focus-note section-note">Certificate images and verification links can be provided on request.</p>
+    </section>
+
+    <section class="container reveal" id="activities" aria-labelledby="activities-title">
+      <div class="section-head">
+        <span class="eyebrow">Participation</span>
+        <h2 id="activities-title">Activities &amp; participation</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card activity-card">
+          <div class="card-top"><h3><span lang="fr">Nuit de l'Info</span> – ISITCom</h3><span class="date"><time datetime="2026">2026</time></span></div>
+          <p class="place">Hammam Sousse, Tunisia · University competition</p>
+          <p>Participation in a university team-based web development competition focused on problem-solving, collaboration and software development.</p>
+        </article>
+        <article class="card activity-card">
+          <div class="card-top"><h3><span lang="fr">Nuit de l'Info</span> – EPI</h3><span class="date">July <time datetime="2025">2025</time></span></div>
+          <p class="place">Online · International hackathon</p>
+          <p>Participation in an international hackathon focused on web development, artificial intelligence and cybersecurity (<span lang="fr">Nuit de l'Info</span> 2024–2025).</p>
+        </article>
+        <article class="card activity-card">
+          <div class="card-top"><h3>SecuriNet – ISITCom</h3><span class="date">2023–2026</span></div>
+          <p class="place">Hammam Sousse, Tunisia · Student technology club</p>
+          <p>Participation in a student technology club focused on networking, cybersecurity and related technical activities.</p>
+        </article>
+        <article class="card activity-card">
+          <div class="card-top"><h3>University technology clubs and student activities</h3><span class="date">2023–2026</span></div>
+          <p class="place">ISITCom, Hammam Sousse, Tunisia · University context</p>
+          <p>Participation in student activities and technology clubs centered on software development, networking, cybersecurity and innovation.</p>
+        </article>
+        <article class="card activity-card">
+          <div class="card-top"><h3>Web development competitions and technical challenges</h3><span class="date">2023–2026</span></div>
+          <p class="place">University context · Team-based technical challenges</p>
+          <p>Participation in team-based web development competitions and technical challenges during university studies.</p>
+        </article>
+        <article class="card activity-card">
+          <div class="card-top"><h3>International competitions and hackathons</h3><span class="date">2023–2026</span></div>
+          <p class="place">Online / international context · Technical competitions</p>
+          <p>Participation in international hackathons focused on web development, artificial intelligence and cybersecurity.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container reveal" id="languages" aria-labelledby="languages-title">
+      <div class="section-head">
+        <span class="eyebrow">Languages</span>
+        <h2 id="languages-title">Languages</h2>
+      </div>
+      <div class="card">
+        <ul class="plain-list">
+          <li><strong>Arabic:</strong> Native</li>
+          <li><strong>French:</strong> B1</li>
+          <li><strong>English:</strong> B1</li>
+          <li><strong>Italian:</strong> A2 – Currently studying</li>
+          <li><strong>German:</strong> B1</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container reveal" id="contact" aria-labelledby="contact-title">
+      <div class="section-head">
+        <span class="eyebrow">Get in touch</span>
+        <h2 id="contact-title">Contact</h2>
+        <p>Feel free to contact me for professional opportunities, software development projects, technical collaborations, or questions about my work.</p>
+      </div>
+      <div class="contact-grid">
+        <article class="card contact-card">
+          <p class="label">Email</p>
+          <p><a href="mailto:aayoub4070@gmail.com">aayoub4070@gmail.com</a></p>
+        </article>
+        <article class="card contact-card">
+          <p class="label">LinkedIn</p>
+          <p><a href="https://tn.linkedin.com/in/ayoub-abdaoui-333381386" target="_blank" rel="noopener noreferrer">tn.linkedin.com/in/ayoub-abdaoui-333381386</a></p>
+        </article>
+        <article class="card contact-card">
+          <p class="label">GitHub</p>
+          <p><a href="https://github.com/aayoub4070-creator" target="_blank" rel="noopener noreferrer">github.com/aayoub4070-creator</a></p>
+        </article>
+        <article class="card contact-card">
+          <p class="label">Portfolio</p>
+          <p><a href="https://aayoub4070-creator.github.io/portfolioayoub/">aayoub4070-creator.github.io/portfolioayoub</a></p>
+        </article>
+      </div>
+      <div class="actions actions-spaced">
+        <a class="btn btn-primary" href="mailto:aayoub4070@gmail.com?subject=Enquiry%20from%20portfolio">Send an email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© <time datetime="2026">2026</time> Ayoub Abdaoui</span>
+      <span>
+        <a href="https://github.com/aayoub4070-creator" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://tn.linkedin.com/in/ayoub-abdaoui-333381386" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#home">Back to top</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

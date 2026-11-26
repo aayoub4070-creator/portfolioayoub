@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aayoub4070-creator.github.io/portfolioayoub/sitemap.xml
