@@ -60,19 +60,4 @@
 
     sections.forEach((section) => sectionObserver.observe(section));
   }
-
-  const cvLink = document.getElementById('cv-download');
-
-  if (cvLink && cvLink.dataset.pdf && typeof fetch === 'function') {
-    const pdfPath = cvLink.dataset.pdf;
-    fetch(pdfPath, { method: 'HEAD' })
-      .then((response) => {
-        if (!response.ok) throw new Error('CV not published');
-        cvLink.textContent = 'Download CV';
-        cvLink.setAttribute('href', pdfPath);
-        cvLink.setAttribute('download', 'Ayoub-Abdaoui-CV.pdf');
-        cvLink.title = 'Download my CV (PDF)';
-      })
-      .catch(() => {});
-  }
 })();

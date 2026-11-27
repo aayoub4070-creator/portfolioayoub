@@ -553,6 +553,14 @@ section[id] {
   gap: 0.55rem;
 }
 
+.cert-card .card-top {
+  flex-wrap: nowrap;
+}
+
+.cert-card .card-top h3 {
+  min-width: 0;
+}
+
 .cert-meta {
   color: var(--accent-soft);
   font-size: 0.85rem;
